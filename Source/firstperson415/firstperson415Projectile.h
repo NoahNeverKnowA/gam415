@@ -8,30 +8,58 @@
 
 class USphereComponent;
 class UProjectileMovementComponent;
+class UStaticMeshComponent;
+class UMaterialInterface;
 
-UCLASS(config=Game)
-class Afirstperson415Projectile : public AActor
+UCLASS(config = Game)
+class FIRSTPERSON415_API Afirstperson415Projectile : public AActor
 {
 	GENERATED_BODY()
 
+protected:
+
 	/** Sphere collision component */
-	UPROPERTY(VisibleDefaultsOnly, Category=Projectile)
+	UPROPERTY(VisibleDefaultsOnly, Category = Projectile)
 	USphereComponent* CollisionComp;
 
 	/** Projectile movement component */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Movement, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(
+		VisibleAnywhere,
+		BlueprintReadOnly,
+		Category = Movement,
+		meta = (AllowPrivateAccess = "true")
+	)
 	UProjectileMovementComponent* ProjectileMovement;
 
+	UPROPERTY(VisibleAnywhere)
+	UStaticMeshComponent* ballMesh;
+
+	UPROPERTY(EditAnywhere, Category = Decal)
+	UMaterialInterface* baseMat;
+
 public:
+
 	Afirstperson415Projectile();
 
 	/** called when projectile hits something */
 	UFUNCTION()
-	void OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
+	void OnHit(
+		UPrimitiveComponent* HitComp,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		FVector NormalImpulse,
+		const FHitResult& Hit
+	);
 
 	/** Returns CollisionComp subobject **/
-	USphereComponent* GetCollisionComp() const { return CollisionComp; }
-	/** Returns ProjectileMovement subobject **/
-	UProjectileMovementComponent* GetProjectileMovement() const { return ProjectileMovement; }
-};
+	USphereComponent* GetCollisionComp() const
+	{
+		return CollisionComp;
+	}
 
+	/** Returns ProjectileMovement subobject **/
+	UProjectileMovementComponent* GetProjectileMovement() const
+	{
+		return ProjectileMovement;
+	}
+};
